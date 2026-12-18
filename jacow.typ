@@ -96,6 +96,9 @@
     }
     i += 1
   }
+let non-empty(value) = {
+      if type(value) == str {  value.trim().len() > 0 } else {value != none}
+}
   authors = authors.map(a => {
     if "by" in a.keys() { a.insert("name", a.remove("by")) }
     if "at" in a.keys() { a.insert("affiliation", a.remove("at")) }
@@ -103,11 +106,12 @@
       // ensure affiliation is an array
       a.insert("affiliation", (a.remove("affiliation"),))
     }
+a.affiliation = a.affiliation.filter(non-empty)
     if "name" in a.keys() {
       if a.name.starts-with("\n") { a.insert("prebreak", true) }
       a.insert("name", a.name.trim())
     }
-    a
+    a.filter(non-empty)
   })
   authors = authors.filter(a => "name" in a.keys())
 
