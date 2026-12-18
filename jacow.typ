@@ -83,7 +83,6 @@
     }
   }
 
-
   // sanitize author list
   if type(authors) == dictionary { authors = (authors,) } // single author case
   let i = 0
@@ -116,7 +115,6 @@
   authors = authors.sorted(key: a => (
     if "email" in a { " " } + a.name.split(" ").last()
   ))
-
 
   /// Helper for custom footnote symbols
   let titlenotenumbering(i) = {
@@ -176,11 +174,9 @@
     }
   }
 
-
   // metadata
 
   set document(title: title, author: authors.map(author => author.name))
-
 
   // layout
 
@@ -217,7 +213,6 @@
 
   set columns(gutter: column-gutter + 0.4mm)
 
-
   set text(
     font: "TeX Gyre Termes",
     size: 10pt,
@@ -235,7 +230,6 @@
       )
     },
   )
-
 
   // draft utilities
 
@@ -295,7 +289,6 @@
     (numbering: it => text(fill: gray)[#it])
   })
 
-
   // Note: footnotes not working in parent scoped placement with two column mode.
   // See https://github.com/typst/typst/issues/1337#issuecomment-1565376701
   // As a workaround, we handle footnotes in the title area manually.
@@ -323,7 +316,6 @@
     ],
   )
 
-
   place(
     top + center,
     scope: "parent",
@@ -336,7 +328,6 @@
       /*
        * Title
        */
-
 
       v(0.75pt)
       if (sys.version < version(0, 14)) {
@@ -353,7 +344,6 @@
           if funding != none { titlefootnote(funding) }
         })
       }
-
 
       /*
        * Author list
@@ -483,7 +473,6 @@
     },
   )
 
-
   context {
     for (symbol, text) in footnotes.get() {
       place(footnote(
@@ -492,7 +481,6 @@
       ))
     }
   }
-
 
   /*
    * Contents
@@ -505,7 +493,6 @@
     justify: true,
   )
   //show: columns.with(2, gutter: 0.2in)
-
 
   // SECTION HEADINGS
   show heading.where(level: 1): it => {
@@ -648,13 +635,11 @@
     it
   }
 
-
   // abstract
   if abstract != none [
     == #abstract-title
     #abstract
   ]
-
 
   // content
   body
@@ -677,17 +662,23 @@
     stroke: (x, y) => {
       if y == 0 {
         (top: 0.08em, bottom: if header.y == top { 0.05em })
-      } else if y > 1 { (top: 0em, bottom: 0.08em) }
+      } else if y > 1 {
+        (top: 0em, bottom: 0.08em)
+      }
     },
   )
   for (key, value) in contents.named() {
     args.insert(key, value)
   }
 
-  show table.cell.where(y: 0): it => if header.y == top { strong(it) } else {
+  show table.cell.where(y: 0): it => if header.y == top {
+    strong(it)
+  } else {
     it
   }
-  show table.cell.where(x: 0): it => if header.x == left { strong(it) } else {
+  show table.cell.where(x: 0): it => if header.x == left {
+    strong(it)
+  } else {
     it
   }
 
